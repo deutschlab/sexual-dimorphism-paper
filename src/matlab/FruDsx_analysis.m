@@ -52,8 +52,10 @@ filename_colors_seatable = fullfile(dataFolder,'colors_seatable.csv');
 
 
 figuresFolder = fullfile(repoRoot,'figures');
-figureSubfolders = {'Fig1 - Methods and Stats','Fig3 - Connectivity','Fig6 - Dsx-centric network',...
-    'Fig7 - Sensory','Fig8 - Sensory','Fig9 - DNs','Fig9 - experimental validation'};
+% Output folders are descriptive; manuscript mappings are documented in
+% src/matlab/README.md.
+figureSubfolders = {'General statistics','Connectivity','Dsx-centric network',...
+    'Sensory','Multisensory integration','Descending neurons','Experimental predictions'};
 if ~exist(intermediateFolder,'dir'), mkdir(intermediateFolder); end
 for nFolder = 1:length(figureSubfolders)
     thisFolder = fullfile(figuresFolder,figureSubfolders{nFolder});
@@ -596,7 +598,7 @@ for nType = 1:length(TYPES)
     nLine = nLine + 1;
 end
 
-%% figures 1 - number of left and right cells per type
+%% Number of left and right cells per type
 fprintf(1, '[%s] >>> %s\n', datestr(now,'HH:MM:SS'), 'figures 1 - number of left and right cells per type');
 
 %must run the previous cell before - creating the summary table
@@ -680,12 +682,12 @@ for nSubplot = 1:2
 
 end
 %save figure 1
-filename = fullfile(figuresFolder, 'Fig1 - Methods and Stats', 'Types_LR');
+filename = fullfile(figuresFolder, 'General statistics', 'Types_LR');
 savefig(gcf,filename)
 print(gcf, [filename,'.svg'], '-dsvg');
 
 
-%% figure 2 fraction connect with dsxfru
+%% Fraction connected with Fru/Dsx
 fprintf(1, '[%s] >>> %s\n', datestr(now,'HH:MM:SS'), 'figure 2 fraction connect with dsxfru');
 
 hf = figure(2); clf(hf)
@@ -810,7 +812,7 @@ for nSubplot = 1:nSubplots
     end
 end
 
-filename_savefig_Stacked_InOut = fullfile(figuresFolder, 'Fig3 - Connectivity', 'StackedInOut_withinDsxFru');
+filename_savefig_Stacked_InOut = fullfile(figuresFolder, 'Connectivity', 'StackedInOut_withinDsxFru');
 savefig(gcf,filename_savefig_Stacked_InOut)
 print(gcf, [filename_savefig_Stacked_InOut,'.svg'], '-dsvg');
 
@@ -946,13 +948,13 @@ legend('Fraction input from dsx/fru','Fraction output to dsx/fru',...
     'FontSize',12,'location','south','Box','off')
 
 
-filename_savefig_Stacked_InOut = fullfile(figuresFolder, 'Fig3 - Connectivity', 'StackedInOut_OutsideDsxFru');
+filename_savefig_Stacked_InOut = fullfile(figuresFolder, 'Connectivity', 'StackedInOut_OutsideDsxFru');
 savefig(gcf,filename_savefig_Stacked_InOut)
 print(gcf, [filename_savefig_Stacked_InOut,'.svg'], '-dsvg');
 
 
 
-%% figure 4 - cells per super class
+%% Cells per superclass
 fprintf(1, '[%s] >>> %s\n', datestr(now,'HH:MM:SS'), 'figure 4 - cells per super class');
 %similar to Sven's paper - fig2a
 %create figure
@@ -998,12 +1000,12 @@ text(-X_bias,9.7,'Left','HorizontalAlignment','right','FontSize',16)
 axis off
 
 
-filename = fullfile(figuresFolder, 'Fig1 - Methods and Stats', 'dsxfru_LR_bySuperclass');
+filename = fullfile(figuresFolder, 'General statistics', 'dsxfru_LR_bySuperclass');
 savefig(gcf,filename)
 print(gcf, [filename,'.svg'], '-dsvg');
 
 
-%% figure 5 - bias to more/less synapses with dsx/fru
+%% Bias to more or less synapses with Fru/Dsx
 fprintf(1, '[%s] >>> %s\n', datestr(now,'HH:MM:SS'), 'figure 5 - bias to more/less synapses with dsx/fru');
 
 hf = figure(5); hf.Color = [1 1 1]; hold off
@@ -1125,11 +1127,11 @@ text(3.5,170,T.synonym(T.OutBias>2),'Color',[0.85 0.33 0.1],'VerticalAlignment',
 
 
 
-filename = fullfile(figuresFolder, 'Fig3 - Connectivity', 'dsxfru_BiasToWithin');
+filename = fullfile(figuresFolder, 'Connectivity', 'dsxfru_BiasToWithin');
 savefig(gcf,filename)
 print(gcf, [filename,'.svg'], '-dsvg');
 
-%% figure(6) - comparing rank between dsxfru and the matched networks
+%% Compare ranks between Fru/Dsx and matched networks
 fprintf(1, '[%s] >>> %s\n', datestr(now,'HH:MM:SS'), 'figure(6) - comparing rank between dsxfru and the matched networks');
 hf = figure(6); clf(hf); hf.Color = [1 1 1];
 Lia_dsxfru = ismember(T_flywire.cellID,T_dsxfru.cellID);
@@ -1203,11 +1205,11 @@ xlabel('Olfactory'), ylabel('Gustatory'), box off
 
 
 % save figure
-filename = fullfile(figuresFolder, 'Fig7 - Sensory', 'rank_frudsxVSmatched');
+filename = fullfile(figuresFolder, 'Sensory', 'rank_frudsxVSmatched');
 figsave(filename,gcf);
 print(gcf, [filename,'.svg'], '-dsvg');
 
-%% figure(7) - ranks: modality by modality
+%% Ranks: modality by modality
 fprintf(1, '[%s] >>> %s\n', datestr(now,'HH:MM:SS'), 'figure(7) - ranks: modality by modality');
 hf = figure(7); clf(hf); hf.Color = [1 1 1];
 N_Subtypes2Show = 40;
@@ -1390,12 +1392,12 @@ SummaryTable = removevars(SummaryTable,{'uniqueCombinations_SummaryTable_olfacto
 SummaryTable = movevars(SummaryTable,'SUBGROUPS','Before','mechanosensory_jo_mean');
 
 % save figure
-filename = fullfile(figuresFolder, 'Fig7 - Sensory', 'rank_byModality');
+filename = fullfile(figuresFolder, 'Sensory', 'rank_byModality');
 figsave(filename,gcf);
 savefig(gcf, filename)
 print(gcf, [filename,'.svg'], '-dsvg');
 
-%% figures(8) - ranks: pairs of modalities
+%% Ranks: pairs of modalities
 fprintf(1, '[%s] >>> %s\n', datestr(now,'HH:MM:SS'), 'figures(8) - ranks: pairs of modalities');
 
 %run after the revious cell (that creates 'SummaryTable')!!!
@@ -1532,7 +1534,7 @@ end
 legend(LEGEND,'Box','off')
 
 % save figure
-filename = fullfile(figuresFolder, 'Fig8 - Sensory', 'rank_ModalityPairs');
+filename = fullfile(figuresFolder, 'Multisensory integration', 'rank_ModalityPairs');
 figsave(filename, gcf);
 print(gcf, [filename,'.svg'], '-dsvg');
 savefig(gcf, filename);
@@ -1647,7 +1649,7 @@ T_dsxfru2dsxfru_grouped = movevars(T_dsxfru2dsxfru_grouped,'postType_nt','After'
 T_withinDsxFru_filtered = T_dsxfru2dsxfru_grouped(T_dsxfru2dsxfru_grouped.Fraction_oneTypePre>Conn_Threshold & T_dsxfru2dsxfru_grouped.Fraction_oneTypePost>Conn_Threshold,:);
 
 
-filename = fullfile(figuresFolder, 'Fig6 - Dsx-centric network', 'Tables_Connectivity_BetweenWithin_dsxFru_All.mat');
+filename = fullfile(figuresFolder, 'Dsx-centric network', 'Tables_Connectivity_BetweenWithin_dsxFru_All.mat');
 save(filename,'T_dsxfru2dsxfru','T_dsxfru2dsxfru_grouped','T_withinDsxFru_filtered','T_All2dsxfru','T_All2dsxfru_grouped','T_dsxfru2All','T_dsxfru2All_grouped')
 
 %% Direct connections: dsxfru to descending
@@ -1779,9 +1781,9 @@ T_dsxfru2AnyDescending_groupedByprepost_filtered =...
 
 
 
-filename = fullfile(figuresFolder, 'Fig9 - DNs', 'Tables_FruDsx2Descending.mat');
+filename = fullfile(figuresFolder, 'Descending neurons', 'Tables_FruDsx2Descending.mat');
 save(filename,'T_dsxfru2descending_groupedByprepost')
-%% figure(9) - directed graph: dsxfru to descending
+%% Directed graph: Fru/Dsx to descending neurons
 fprintf(1, '[%s] >>> %s\n', datestr(now,'HH:MM:SS'), 'figure(9) - directed graph: dsxfru to descending');
 hf = figure(9); clf(hf); hf.Color = [1 1 1];
 subplot(311)%to make it flat..
@@ -1855,7 +1857,7 @@ ha = gca;
 ha.XAxis.Color = [1 1 1]; ha.YAxis.Color = [1 1 1];
 
 
-filename = fullfile(figuresFolder, 'Fig9 - DNs', 'dsxfru2Descending');
+filename = fullfile(figuresFolder, 'Descending neurons', 'dsxfru2Descending');
 savefig(gcf,filename)
 print(gcf, [filename,'.svg'], '-dsvg');
 %print(gcf, [filename,'.png'], '-dpng', '-opengl');
@@ -2176,7 +2178,7 @@ T_dsxfru_auditory_united_filtered = T_dsxfru_auditory_united(T_dsxfru_auditory_u
     T_dsxfru_auditory_united.groupSum./T_dsxfru_auditory_united.PreToAll>Conn_Threshold,:);
 
 
-filename = fullfile(figuresFolder, 'Fig7 - Sensory', 'Tables_dsxfru_auditory.mat');
+filename = fullfile(figuresFolder, 'Sensory', 'Tables_dsxfru_auditory.mat');
 save(filename,'T_dsxfru_auditory_united','T_dsxfru_auditory_united_filtered')
 
 
@@ -2374,7 +2376,7 @@ T_grouped.sum_syn_count = T_dsxfru2All_grouped.sum_syn_count(Locb,:);
 T_DsxFru2vpoEN = T_grouped(T_grouped.GroupCount./T_grouped.sum_syn_count>=Threshold_layer2,:);
 
 
-filename = fullfile(figuresFolder, 'Fig6 - Dsx-centric network', 'Dsx-centric.mat');
+filename = fullfile(figuresFolder, 'Dsx-centric network', 'Dsx-centric.mat');
 save(filename,'T_layer1','TYPES_layer1','T_layer2','TYPES_layer2','T_vpoEN2DsxFru','T_DsxFru2vpoEN')
 
 %% statistics: comparing dsxfru to matched networks/flywire: superclass, neurotransmitter, partners, synapses, length,area,size
@@ -2643,7 +2645,7 @@ ha.XTickLabel = 'Size';
 box off
 %hl = legend('Matched Networks','Fru/Dsx','FlyWire'); hl.Box = 'off'; hl.Location = 'southwest';%save figure
 
-filename = fullfile(figuresFolder, 'Fig1 - Methods and Stats', 'Fig_1S3_stats');
+filename = fullfile(figuresFolder, 'General statistics', 'Fig_1S3_stats');
 figsave(filename, gcf);
 
 
@@ -2675,7 +2677,7 @@ for ii = 1:length(NAMES)
     end
 end
 
-filename_saveVars = fullfile(figuresFolder, 'Fig9 - experimental validation', 'LocalConnectivity.mat');
+filename_saveVars = fullfile(figuresFolder, 'Experimental predictions', 'LocalConnectivity.mat');
 save(filename_saveVars,'NAMES','SYNAPSES')
 
 toc
@@ -2693,7 +2695,7 @@ T_syn = array2table(SYNAPSES, 'VariableNames', varNames);
 % Add first column with cell type names
 T = addvars(T_syn, cellType, 'Before', 1, 'NewVariableNames', 'cell_Type');
 
-filename_saveTable = fullfile(figuresFolder, 'Fig9 - experimental validation', 'LocalConnectivity.xlsx');
+filename_saveTable = fullfile(figuresFolder, 'Experimental predictions', 'LocalConnectivity.xlsx');
 writetable(T, filename_saveTable)
 
 %% get the list of cells for ranks 1-3 from: Mech. JO; Olfactory; Gustatory; Visual Proj.

@@ -15,7 +15,8 @@ subversion = 'V15';
 dataFolder = fullfile(repoRoot,'data');
 rawDataFolder = fullfile(dataFolder,'raw');%large/external files, not tracked in git - see src/matlab/README.md
 figuresFolder = fullfile(repoRoot,'figures');
-if ~exist(fullfile(figuresFolder,'Fig5 - Network'),'dir'), mkdir(fullfile(figuresFolder,'Fig5 - Network')); end
+clusterNetworkFolder = 'Cluster Network';
+if ~exist(fullfile(figuresFolder,clusterNetworkFolder),'dir'), mkdir(fullfile(figuresFolder,clusterNetworkFolder)); end
 
 filename_dsxfru = fullfile(repoRoot,'Supplemental_table1_neuron_annotations.csv');
 filename_clusters = fullfile(repoRoot,'Supplemental_table2_cellType_clustering.csv');
@@ -111,7 +112,7 @@ for ii = 1:CLUSTERS
 end
 
 %save variables
-filename = fullfile(figuresFolder, 'Fig5 - Network', 'Network_connectivity.mat');
+filename = fullfile(figuresFolder, clusterNetworkFolder, 'Network_connectivity.mat');
 save(filename,'E','vInputSynapses','vOutSynapses')
 
 %% python environment: the "sfas" package (https://github.com/arie-matsliah/sfas)
@@ -136,7 +137,7 @@ TopEdges_percentile = 10;%show only the TopEdges_percentile % top weights
 UseMultipleSeeds = 0;
 
 %load
-filename = fullfile(figuresFolder, 'Fig5 - Network', 'Network_connectivity.mat');
+filename = fullfile(figuresFolder, clusterNetworkFolder, 'Network_connectivity.mat');
 load(filename)
 
 E_sfas = E;
@@ -182,7 +183,7 @@ order = [order; missingNodes];
 [layers, posTbl, G] = plot_sfas_layered(E, E_plot, order, nLayers);
 
 %save figure
-filename = fullfile(figuresFolder, 'Fig5 - Network', 'Network_layout');
+filename = fullfile(figuresFolder, clusterNetworkFolder, 'Network_layout');
 figsave(filename,gcf);
 
 

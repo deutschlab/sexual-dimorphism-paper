@@ -64,3 +64,24 @@ Both are added to the path automatically by both scripts.
 
 Figures and intermediate tables are written to `figures/` and
 `data/intermediate/` (both gitignored), created automatically on first run.
+
+The MATLAB scripts use descriptive output-folder names rather than manuscript
+figure numbers. Where established, the manuscript mappings are:
+
+| Output folder | Analysis/outputs | Manuscript figure or panel |
+|---|---|---|
+| `General statistics` | `Types_LR` | Fig. 1D |
+| `General statistics` | `dsxfru_LR_bySuperclass` | Fig. 1C |
+| `General statistics` | `Fig_1S3_stats` | Supplementary Fig. 1-S4 |
+| `Connectivity` | `StackedInOut_withinDsxFru` | Supplementary Fig. 1-S3A |
+| `Connectivity` | `StackedInOut_OutsideDsxFru` | Supplementary Fig. 1-S3B |
+| `Connectivity` | `dsxfru_BiasToWithin` | Fig. 1J |
+| `Sensory` | `rank_byModality` | Fig. 3C-F |
+| `Sensory` | `rank_frudsxVSmatched` | Rank-comparison analysis related to Fig. 3; exact one-to-one panel not established |
+| `Sensory` | `Tables_dsxfru_auditory` | Auditory connectivity analysis; exact panel not established |
+| `Multisensory integration` | `rank_ModalityPairs` | Fig. 3G-I and Supplementary Fig. 3-S3 |
+| `Dsx-centric network` | `Tables_Connectivity_BetweenWithin_dsxFru_All` | Intermediate connectivity data; exact published-panel mapping not established |
+| `Dsx-centric network` | `Dsx-centric` | Fig. 7A |
+| `Descending neurons` | `Tables_FruDsx2Descending`, `dsxfru2Descending` | Fig. 4 |
+| `Experimental predictions` | `LocalConnectivity` | Exploratory analysis related to Fig. 7; exact panel not established |
+| `Cluster Network` (`FruDsx_Network_Layout.m`) | `Network_layout`, `Network_connectivity.mat` | Supplementary Fig. 5-S2 |
