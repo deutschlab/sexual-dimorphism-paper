@@ -60,7 +60,13 @@ Then open `FruDsx_Network_Layout.m` and set `sfasPythonPath` (near the
 
 Both are added to the path automatically by both scripts.
 
-## 4. Outputs
+## 4. Figure 7D mean post-window plot
+
+The standalone analysis in `Figure7D/` plots the RAW `meanDffPost` metric
+from the merged `Figure7D/Excel/merged_metrics_cells.xlsx` workbook. See
+[`Figure7D/README.md`](Figure7D/README.md) for run instructions.
+
+## 5. Outputs
 
 Figures and intermediate tables are written to `figures/` and
 `data/intermediate/` (both gitignored), created automatically on first run.
