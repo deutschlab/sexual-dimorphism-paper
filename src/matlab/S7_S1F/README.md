@@ -1,13 +1,13 @@
-# Figure F analysis
+# Supplementary Figure 7 – panel S1F analysis
 
-`plot_FigureF_local.m` plots the Figure F baseline and song bout distributions
-from `Excel/merged_metrics_cells.xlsx`.
+`plot_S7_S1F_local.m` plots the Supplementary Figure 7 – S1F baseline and song bout distributions
+from `Excel/merged_S7_S1F_metrics_cells.xlsx`.
 
 Run the script from MATLAB:
 
 ```matlab
-cd src/matlab/FigureF
-plot_FigureF_local
+cd src/matlab/S7_S1F
+plot_S7_S1F_local
 ```
 
 The workbook has two sheets:

@@ -5,7 +5,7 @@ useArchivedDots=false;
 series=[787 782 781 775 769;786 783 780 776 770;785 784 779 777 768];
 suffix={'PREONLY','cells'}; sheets={'cells_pre','cells_smooth'};
 metrics={'meanDffPre','meanDffPost'};
-mergedWorkbook=fullfile(base,'Excel','merged_metrics_cells.xlsx');
+mergedWorkbook=fullfile(base,'Excel','merged_S7_S1F_metrics_cells.xlsx');
 assert(exist(mergedWorkbook,'file')==2,'Missing merged workbook:\n%s',mergedWorkbook);
 tag='Excel';
 if useArchivedDots, tag='ArchivedDots'; end
