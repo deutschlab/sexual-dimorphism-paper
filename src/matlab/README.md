@@ -66,11 +66,11 @@ The standalone analysis in `Figure7D/` plots the RAW `meanDffPost` metric
 from the merged `Figure7D/Excel/merged_metrics_cells.xlsx` workbook. See
 [`Figure7D/README.md`](Figure7D/README.md) for run instructions.
 
-## 5. Figure F plot
+## 5. S7–S1F plot
 
-The standalone analysis in `FigureF/` plots baseline and song bout values
-from `FigureF/Excel/merged_metrics_cells.xlsx`. See
-[`FigureF/README.md`](FigureF/README.md) for run instructions.
+The standalone analysis in `S7_S1F/` plots baseline and song bout values
+from `S7_S1F/Excel/merged_S7_S1F_metrics_cells.xlsx`. See
+[`S7_S1F/README.md`](S7_S1F/README.md) for run instructions.
 
 ## 6. Outputs
 
