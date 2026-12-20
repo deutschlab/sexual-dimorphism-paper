@@ -66,7 +66,13 @@ The standalone analysis in `Figure7D/` plots the RAW `meanDffPost` metric
 from the merged `Figure7D/Excel/merged_metrics_cells.xlsx` workbook. See
 [`Figure7D/README.md`](Figure7D/README.md) for run instructions.
 
-## 5. Outputs
+## 5. Figure F plot
+
+The standalone analysis in `FigureF/` plots baseline and song bout values
+from `FigureF/Excel/merged_metrics_cells.xlsx`. See
+[`FigureF/README.md`](FigureF/README.md) for run instructions.
+
+## 6. Outputs
 
 Figures and intermediate tables are written to `figures/` and
 `data/intermediate/` (both gitignored), created automatically on first run.
