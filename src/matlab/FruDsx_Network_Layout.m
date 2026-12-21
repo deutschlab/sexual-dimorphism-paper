@@ -120,9 +120,11 @@ fprintf(1, '[%s] >>> %s\n', datestr(now,'HH:MM:SS'), 'python environment: the "s
 % Setup steps are documented in src/matlab/README.md: create a conda env,
 % clone+install sfas into it, then set sfasPythonPath below to that env's
 % python executable (e.g. the output of `conda run -n sfas which python`).
-sfasPythonPath = '/Users/ddeutsch/anaconda3/envs/sfas/bin/python';  % EDIT to match your local sfas conda env
+sfasPythonPath = '';  % EDIT: path to the python executable of your sfas conda env
 
 if pyenv().Status == "NotLoaded"
+    assert(~isempty(sfasPythonPath), ['Set sfasPythonPath to the python executable of your ' ...
+        'sfas conda env (see src/matlab/README.md).']);
     pyenv('Version',sfasPythonPath);
 end
 py.importlib.import_module('sfas');

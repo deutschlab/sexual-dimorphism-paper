@@ -2701,10 +2701,6 @@ writetable(T, filename_saveTable)
 %% get the list of cells for ranks 1-3 from: Mech. JO; Olfactory; Gustatory; Visual Proj.
 fprintf(1, '[%s] >>> %s\n', datestr(now,'HH:MM:SS'), 'get the list of cells for ranks 1-3 from: Mech. JO; Olfactory; Gustatory; Visual Proj.');
 
-%!!!!!!!!!!!!!!! - make sure this is the correct version
-%T_dsxfru_withFractions = readtable('/Users/ddeutsch/Dropbox/My Documents/MyOwnLab/Experiments/Connectomics/dsx_fru/Shared_dsxfru/data/Dsxfru_783_V15_updated.xlsx');
-%!!!!!!!!!!!!!!!
-
 modalities = [
     "mechanosensory_jo_notNormalized"
     "olfactory_notNormalized"

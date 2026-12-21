@@ -1,14 +1,11 @@
 base=fileparts(mfilename('fullpath'));
-% Rows are bouts, columns are flies. By default use all Excel values unchanged.
-% Set useArchivedDots=true to reproduce the two differing saved scatter points.
-useArchivedDots=false;
+% Rows are bouts, columns are flies.
 series=[787 782 781 775 769;786 783 780 776 770;785 784 779 777 768];
 suffix={'PREONLY','cells'}; sheets={'cells_pre','cells_smooth'};
 metrics={'meanDffPre','meanDffPost'};
 mergedWorkbook=fullfile(base,'Excel','merged_S7_S1F_metrics_cells.xlsx');
 assert(exist(mergedWorkbook,'file')==2,'Missing merged workbook:\n%s',mergedWorkbook);
 tag='Excel';
-if useArchivedDots, tag='ArchivedDots'; end
 out=fullfile(base,'Plots'); if ~isfolder(out), mkdir(out); end
 figure('Color','w','Position',[50 50 820 510]);hold on
 conditions=["Baseline","Song"]; state=rng;rng(1);
@@ -23,13 +20,6 @@ for b=1:3
     T=Tall(keep,:);
     assert(~isempty(T),'No rows found for %s in sheet %s',sourceFile,sheets{c});
     values=T.(metrics{c}); values=values(:); assert(all(isfinite(values)));
-    if id==768 && c==1
-      fprintf('Recording 768 baseline differs from the archived graph in rows 1 and 2. Mode = %s\n',tag);
-      if useArchivedDots
-        assert(all(abs(values(1:2)-[0.268274400020292;0.3103341330680555])<1e-12));
-        values(1:2)=[0.308164758153603;0.254123044826254];
-      end
-    end
     y=[y;values]; ids=[ids;repmat(f,numel(values),1)];
   end
   assert(numel(y)==20 && numel(unique(ids))==5);
