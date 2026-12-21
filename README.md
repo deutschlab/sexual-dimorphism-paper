@@ -50,3 +50,7 @@ Code in this repository is released under the [MIT License](LICENSE).
 - David Deutsch (University of Haifa, Israel)
 - Arie Matsliah (Princeton University, NJ, USA)
 - Sven Dorkenwald (MIT, MA, USA)
+
+Claude Code (Anthropic) assisted in organizing this repository and its documentation
+and in preparing the scripts for reproducibility. All analyses were designed
+and verified by the authors.
