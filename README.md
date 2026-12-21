@@ -10,6 +10,10 @@ src/matlab/                                  MATLAB analysis and figure-generati
 src/python/                                  supporting Python plotting utilities
 ```
 
+Standalone Figure 7D mean post-window and S7–S1F analyses and merged
+workbooks are in `src/matlab/Figure7D/` and `src/matlab/S7_S1F/`; see those
+folders' READMEs for usage.
+
 ## Reproducing the figures
 
 The MATLAB scripts generate analyses and plots underlying the main and supplementary figures:
